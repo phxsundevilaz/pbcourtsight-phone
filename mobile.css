@@ -1,0 +1,62 @@
+/* Phone layout. mobile.js puts "mb" on <body> for touch screens up to 600 px on the short side. */
+#mb-bar, #mb-ring, #mb-lens { display: none; }
+#mb-offline { position: fixed; top: 0; left: 0; right: 0; z-index: 40; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; background: var(--bad); color: #fff; font-size: 14px; text-align: center; }
+#mb-offline[hidden] { display: none; }
+
+/* library and game page */
+.mb header { padding: calc(10px + env(safe-area-inset-top)) 12px 10px; gap: 8px; flex-wrap: wrap; } .mb header .hdr-link { font-size: 13px; } .mb #crumb { display: none; }
+.mb main, .mb main:has(.rv) { padding: 10px 10px 48px; }
+.mb .card:has(#drop), .mb .vdel { display: none; }        /* uploading and deleting stay on the PC */
+.mb .card { padding: 12px; } .mb .vrow { flex-wrap: wrap; padding: 12px 4px; }
+.mb button, .mb .btn, .mb select, .mb input[type=text] { min-height: 40px; touch-action: manipulation; }
+.mb input, .mb select { font-size: 16px !important; }     /* smaller makes iPhones zoom the page */
+.mb kbd { display: none; } .mb .sk-help { display: none; }
+.mb .sk-pending .sk-key { padding: 11px 14px; font-size: 16px; } .mb .sk-pending > .muted kbd, .mb .sk-pending div > kbd { display: inline-block; padding: 8px 10px; font-size: 14px; }
+.mb .rv { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.mb .rv:not(.tagging) .rv-stage { padding: 6px; position: sticky; top: 0; z-index: 5; }
+.mb .rv:not(.tagging) .rv-stage video { max-height: 45vh; min-height: 0; }
+.mb .rv:not(.tagging) :is(.rv-sep, .rv-sep ~ button, .rv-tl-labels, #markinfo, [data-act="prevf"], [data-act="nextf"]) { display: none; }
+.mb .rv:not(.tagging) .rv-tl { height: 44px; } .mb .rv-tl .lane.clips { display: none; } .mb .rv-tl .lane.rallies { top: 28px; } .mb .rv-tl .lane.games { top: 5px; }
+.mb .rv-side { max-height: none; position: static; overflow: visible; padding: 10px; }
+.mb .sk-rallies { max-height: none; } .mb .sk-rally { padding: 8px 4px; } .mb .sk-rally button { min-width: 42px; }
+.mb .sk-teams { grid-template-columns: 1fr; } .mb .sk-sum { display: block; overflow-x: auto; }
+
+/* tagging: score, video, shot line, choices (scroll), then controls that never move */
+.mb .rv.tagging { padding: env(safe-area-inset-top) 0 0; grid-template: 46px auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+.mb .tagging .tag-bar { gap: 8px; padding: 0 8px; font-size: 13px; overflow: hidden; } .mb .tag-bar > div { gap: 5px; } .mb .tag-where b { font-size: 14px; }
+.mb .tag-where .muted { display: none; } .mb .tag-bar button { padding: 2px 11px; min-height: 38px; } .mb .tag-score { min-width: 0; flex: 1; overflow: hidden; } .mb .tag-score b { font-size: 15px; }
+.mb .tag-bar > .tag-score { display: block; line-height: 1.2; } .mb .tag-score > * { display: block; font-size: 12px; overflow: hidden; text-overflow: ellipsis; } .mb .tag-score .muted ~ .muted { display: none; } .mb .tag-where button { font-size: 20px; line-height: 1; } .mb .tag-save { font-size: 12px; max-width: 84px; white-space: normal; line-height: 1.15; }
+.mb .tagging .rv-stage { gap: 4px; border-radius: 0; overflow: visible; } .mb .tagging .rv-stage video { border-radius: 0; touch-action: none; -webkit-touch-callout: none; user-select: none; }
+.mb .tagging .rv-transport, .mb .tagging .tag-split, .mb #tag-lens, .mb .tagging .tag-map, .mb .tagging .tag-group h4 span { display: none; }
+.mb .tag-strip { padding: 0 6px; } .mb .tag-line { height: 40px; } .mb .tag-tick { min-height: 0; width: 26px; margin-left: -13px; } .mb .tag-tick::before { left: 12px; } .mb .tag-tick.on::before { left: 10px; }
+.mb .tag-all { flex-wrap: nowrap; overflow-x: auto; margin-top: 4px; scrollbar-width: none; } .mb .tag-all button { flex: none; min-width: 40px; min-height: 36px; }
+.mb .tagging .rv-side { overflow-y: auto; overscroll-behavior: contain; padding: 8px 8px 12px; container: none; }
+.mb .tagging #sk-root { height: auto; } .mb .tagging .sk-shots { display: flex; flex-direction: column; gap: 10px; }
+.mb .tag-ctl, .mb .tag-shots { padding: 0; border: 0; background: none; overflow: visible; gap: 8px; } .mb .tag-shots { order: 2; }
+.mb .tagging h4 { margin: 0 0 4px; font-size: 13px; } .mb .tagging .sk-chip { text-align: center; padding: 6px 4px; min-height: 42px; font-size: 14px; white-space: normal; line-height: 1.15; overflow-wrap: anywhere; }
+.mb .tag-two > div { grid-template-columns: 1fr 1fr; } .mb .tag-types { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+/* forehand/backhand before shot type, so everything most shots need shows without scrolling */
+.mb .tag-group { order: 3; } .mb .tag-group:nth-child(1) { order: 0; } .mb .tag-group:nth-child(2) { order: 2; } .mb .tag-group:nth-child(3) { order: 1; } .mb .tag-foot { order: 4; }
+.mb .tag-group:nth-child(2) h4 { display: none; } .mb .tag-bounce:not(:has(button)):not(:empty) { font-size: 0; } .mb .tag-bounce:not(:has(button)):not(:empty)::after { content: 'Pause, then touch the ball'; font-size: 14px; }
+.mb .tag-group.need { outline-offset: 2px; } .mb .tagging .sk-shot { min-height: 42px; font-size: 13px; }
+.mb .tag-foot { margin: 0; } .mb .tag-foot [data-sh="add"], .mb .tag-foot [data-sh="ending"], .mb .tag-more [data-sh="keys"] { display: none; }
+.mb .tag-foot button, .mb .tag-more summary { min-height: 42px; padding: 9px 12px; }
+.mb .tag-empty { padding: 4px; font-size: 0; } .mb .tag-empty::after { content: 'Play the rally and tap + Hit each time the ball is struck, starting with the serve.'; font-size: 16px; line-height: 1.4; }
+.mb .tag-end { gap: 6px; } .mb .tag-end h3 { font-size: 18px; } .mb .tag-end button { font-size: 16px; padding: 10px 12px; min-height: 46px; } .mb .tag-end .quiet { font-size: 14px; }
+.mb .rv-toast { bottom: auto; top: calc(54px + env(safe-area-inset-top)); width: max-content; max-width: 92vw; text-align: center; }
+
+.mb .tagging #mb-bar { display: grid; gap: 6px; position: relative; padding: 7px 8px calc(7px + env(safe-area-inset-bottom)); background: var(--surface-1); border-top: 1px solid var(--border); user-select: none; -webkit-user-select: none; }
+.mb-row { display: flex; gap: 5px; } .mb-row button { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 0 1px; font-size: 13px; white-space: nowrap; }
+.mb-row #mb-play { flex: 1.4 1 0; font-size: 18px; } .mb-row .mb-hit { flex: 2 1 0; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; font-size: 17px; }
+.mb-main button { min-height: 52px; }
+.mb-aim { display: none; } .mb .aiming .mb-aim { display: flex; } .mb .aiming .mb-main { display: none; } .mb-aim button { min-height: 52px; }
+.mb .tagging #mb-ring:not([hidden]) { display: block; position: fixed; z-index: 14; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #000; pointer-events: none; }
+.mb .tagging #mb-lens:not([hidden]) { display: block; position: fixed; z-index: 15; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 14px #000a; pointer-events: none; }
+
+@media (orientation: landscape) {
+  .mb .rv.tagging { grid-template: 42px minmax(0, 1fr) auto / minmax(0, 54%) minmax(0, 1fr); column-gap: 8px; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+  .mb .tagging .rv-stage { grid-area: 2 / 1 / 4 / 2; } .mb .tagging .rv-side { grid-area: 2 / 2; } .mb .tagging #mb-bar { grid-area: 3 / 2; padding: 5px; gap: 4px; }
+  .mb-row button, .mb-main button, .mb-aim button { min-height: 42px; font-size: 13px; } .mb-row .mb-hit { font-size: 15px; }
+  .mb .tagging .rv-stage video { flex: 0 1 auto; max-height: calc(100vh - 130px); }
+}
+.mb .tag-end { grid-template-columns: 1fr 1fr; } .mb .tag-end :is(h3, p, .quiet) { grid-column: 1 / -1; } .mb .tag-end p { margin: 0; }

@@ -1,0 +1,21 @@
+/* standalone phone app */
+.mb header nav { display: flex; gap: 16px; margin-left: auto; } header nav a { color: var(--text-secondary); text-decoration: none; padding: 8px 0; } header h1 a { color: inherit; text-decoration: none; }
+.mb .pb-big { font-size: 17px; font-weight: 600; min-height: 54px; } .pb-warn { border-color: var(--series-4); display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.pb-game { display: grid; gap: 8px; } .pb-game .muted { font-size: 13px; } .pb-more { display: grid; gap: 8px; } .pb-more[hidden], label[hidden], .bar[hidden], .card[hidden] { display: none; }
+.mb label > input:not([type=file]), .mb label > select { display: block; width: 100%; margin-top: 4px; min-height: 46px; font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); }
+.mb .pb-file { position: relative; display: grid; place-items: center; min-height: 54px; text-align: center; overflow-wrap: anywhere; } .pb-file input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; }
+a.btn { text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; } details summary { padding: 4px 0; } button.danger { background: var(--bad) !important; color: #fff; }
+
+/* things only the PC does */
+.rv-tabs, .sk-pick, #sk-full, #sk-full ~ *, .sk-rally [data-a="exp"], #sk-exp-all, #sk-exp-reel, a[href$="scorebook.csv"], .rv-tl-labels { display: none !important; }
+#pb-next { width: 100%; } .mb .pb-who { display: flex; justify-content: center; min-height: 48px; margin-top: 8px; } .pb-todo { margin: 8px 0 0; padding-left: 18px; }
+@media (orientation: landscape) { #mb-bar button:not([data-mb="hit"]) { font-size: 12px; padding-left: 2px; padding-right: 2px; } }
+
+/* marking the court */
+.pb-court { display: grid; gap: 8px; } .pb-pic { position: relative; margin: 0 -10px; } .pb-pic > canvas:first-child { width: 100%; display: block; }
+.pb-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.pb-pic polyline { fill: none; stroke: #ffe600; stroke-width: 4; } .pb-pic circle { fill: #3ddc84; stroke: #000; stroke-width: 2; } .pb-pic circle.bad { fill: #ff4d4d; } .pb-pic circle.aim { fill: none; stroke: #fff; stroke-width: 6; }
+#pb-lens { position: absolute; top: 6px; width: 140px; height: 140px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 14px #000a; pointer-events: none; } #pb-lens[hidden] { display: none; }
+#pb-t { width: 100%; min-height: 36px; } #pb-prompt { font-size: 17px; min-height: 52px; } .pb-acts { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; } .mb .pb-acts button { min-height: 52px; }
+#pb-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } #pb-list button { font-size: 13px; text-align: left; padding: 6px 10px; }
+#pb-list .on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } #pb-list .ok { color: var(--good); }
